@@ -18,7 +18,7 @@
     <script>
       document.documentElement.dataset.page = new URLSearchParams(window.location.search).get("page") || "home";
     </script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20260724-medical2" />
     <style>
       .product-card {
         min-height: 0;
@@ -41,7 +41,35 @@
         padding: 12px;
       }
     </style>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20260724-cartstay2" defer></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        window.setTimeout(() => {
+          const medicalNotice = "我已明白以及確認此產品為獸醫處方產品 ，並確定您的寵物已經接受獸醫檢查，及得到獸醫建議服用此處方產品。";
+          document.querySelectorAll('a[href="#product-category-deworming"]').forEach((link) => {
+            link.href = "#product-category-medical";
+            link.textContent = "醫療及藥品";
+          });
+
+          const oldHeading = document.querySelector("#product-category-deworming");
+          if (oldHeading) {
+            oldHeading.id = "product-category-medical";
+          }
+
+          document.querySelectorAll(".product-category-nav a, .product-category-heading h3, .product-type").forEach((node) => {
+            if (node.textContent.trim() === "體內外驅蟲") {
+              node.textContent = "醫療及藥品";
+            }
+          });
+
+          document.querySelectorAll(".product-category-heading p").forEach((node) => {
+            if (node.textContent.includes("Bayer Drontal 貓用杜蟲藥")) {
+              node.textContent = medicalNotice;
+            }
+          });
+        }, 0);
+      });
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -702,7 +730,7 @@
           </div>
         </div>
 
-        <div data-shop-private hidden>
+        <div id="parents-area-content" data-shop-private hidden>
           <div class="section-inner section-title-row">
             <div>
               <p class="eyebrow">Parents Area</p>
@@ -714,8 +742,10 @@
             </button>
           </div>
 
+          <nav class="section-inner product-category-nav" data-product-category-nav aria-label="貨品分類"></nav>
+
           <div class="section-inner shop-layout">
-            <div class="product-grid" aria-label="可選購商品">
+            <div class="product-grid" aria-label="可選購貨品">
               <article class="product-card">
                 <div class="product-image">
                   <img src="assets/products/dogcatstar-probiotics.jpg" alt="汪喵腸胃益生菌一盒30包" loading="lazy" />
@@ -799,7 +829,7 @@
                 <svg><use href="#icon-cart" /></svg>
                 結帳 / 選擇付款方式
               </button>
-              <p class="cart-hint">商品正式上架後，可加入購物車並選擇 PayMe、AlipayHK 或 FPS 付款。付款後請將付款截圖傳送到 WhatsApp 6157 5928，並附上姓名及所選商品。</p>
+              <p class="cart-hint">貨品正式上架後，可加入購物車並選擇 PayMe、AlipayHK 或 FPS 付款。付款後請將付款截圖傳送到 WhatsApp 6157 5928，並附上姓名及所選貨品。</p>
             </aside>
           </div>
         </div>

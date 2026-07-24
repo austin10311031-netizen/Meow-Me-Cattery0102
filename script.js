@@ -4,6 +4,8 @@ const cart = [];
 const currentPage = document.documentElement.dataset.page || "home";
 const shopPassword = "mmc2021";
 const shopAccessKey = "meowme-shop-access";
+const parentsAreaUrl = "index.html?page=parents";
+const shopLoginUrl = "index.html?page=shop";
 
 const cartCountNodes = document.querySelectorAll("[data-cart-count]");
 const cartCountLabel = document.querySelector("[data-cart-count-label]");
@@ -24,6 +26,7 @@ const shopPasswordError = document.querySelector("[data-shop-password-error]");
 
 const shopProducts = [
   {
+    category: "nutrition",
     type: "汪喵星球",
     name: "汪喵 - 腸胃益生菌",
     detail: "一盒30包 · 建議看門口，貓貓肚痾時用",
@@ -33,6 +36,7 @@ const shopProducts = [
     alt: "汪喵腸胃益生菌一盒30包",
   },
   {
+    category: "nutrition",
     type: "汪喵星球",
     name: "汪喵 - 提升免疫力粉",
     detail: "適合幼/老貓/體質虛弱，健康貓日常營養補充",
@@ -42,6 +46,7 @@ const shopProducts = [
     alt: "汪喵提升免疫力粉",
   },
   {
+    category: "nutrition",
     type: "汪喵星球",
     name: "汪喵 - 牛磺酸（重要營養）",
     detail: "自身無法產生，需要補充；視網膜、腦部、心臟與神經系統保健",
@@ -51,6 +56,7 @@ const shopProducts = [
     alt: "汪喵牛磺酸重要營養",
   },
   {
+    category: "food",
     type: "貓罐頭",
     name: "貓罐頭 - 綜合口味",
     detail: "一箱24罐",
@@ -60,6 +66,7 @@ const shopProducts = [
     alt: "貓罐頭綜合口味一箱24罐",
   },
   {
+    category: "food",
     type: "Brabanconne",
     name: "Brabanconne 幼貓雞肉味",
     detail: "2.5kg",
@@ -67,6 +74,96 @@ const shopProducts = [
     price: 220,
     image: "assets/products/brabanconne-kitten.png",
     alt: "Brabanconne幼貓雞肉味2.5kg",
+  },
+  {
+    category: "food",
+    type: "PURINA PRO PLAN",
+    name: "PURINA® PRO PLAN® 舒敏系列™ 幼貓配方 (雞肉)",
+    detail: "3.2磅 · LiveClear 幼貓雞肉配方",
+    cartName: "PURINA® PRO PLAN® 舒敏系列™ 幼貓配方 (雞肉) 3.2磅",
+    price: 210,
+    image: "assets/products/purina-pro-plan-liveclear-kitten-chicken.webp",
+    alt: "PURINA PRO PLAN 舒敏系列幼貓配方雞肉3.2磅",
+  },
+  {
+    category: "medical",
+    type: "醫療及藥品",
+    name: "Bayer Drontal 貓用杜蟲藥【一排8 粒裝】",
+    detail: "6個月以下幼貓需每月1次 · 6個月以上3個月1次",
+    cartName: "Bayer Drontal 貓用杜蟲藥【一排8 粒裝】",
+    price: 178,
+    image: "assets/products/bayer-drontal-cat-dewormer.webp",
+    alt: "Bayer Drontal 貓用杜蟲藥一排8粒裝",
+  },
+  {
+    category: "medical",
+    type: "醫療及藥品",
+    name: "Bayer Drontal 貓用杜蟲藥 24片(一盒)",
+    detail: "24片一盒 · 貓用杜蟲藥",
+    cartName: "Bayer Drontal 貓用杜蟲藥 24片(一盒)",
+    price: 510,
+    image: "assets/products/bayer-drontal-cat-dewormer-24.webp",
+    alt: "Bayer Drontal 貓用杜蟲藥24片一盒",
+  },
+  {
+    category: "medical",
+    type: "醫療及藥品",
+    name: "Bayer Advocate 心疥爽小型貓用殺蚤劑 4KG 以下",
+    detail: "適用 4KG 以下小型貓 · 例如跳蚤、心絲蟲等等",
+    cartName: "Bayer Advocate 心疥爽小型貓用殺蚤劑 4KG 以下",
+    price: 313,
+    image: "assets/products/bayer-advocate-small-cat.webp",
+    alt: "Bayer Advocate 心疥爽小型貓用殺蚤劑4KG以下",
+  },
+  {
+    category: "daycare",
+    type: "專屬托兒所",
+    name: "專屬托兒所 - 一隻寵物",
+    detail: "整個房間 · 一隻寵物每日托管",
+    cartName: "專屬托兒所 - 一隻寵物 $200 /天",
+    price: 200,
+    priceSuffix: " /天",
+    image: "assets/products/private-daycare-room.jpeg",
+    alt: "Meow Me Cattery 專屬托兒所整個房間",
+  },
+  {
+    category: "daycare",
+    type: "專屬托兒所",
+    name: "專屬托兒所 - 兩隻寵物",
+    detail: "整個房間 · 兩隻寵物每日托管",
+    cartName: "專屬托兒所 - 兩隻寵物 $300 /天",
+    price: 300,
+    priceSuffix: " /天",
+    image: "assets/products/private-daycare-room.jpeg",
+    alt: "Meow Me Cattery 專屬托兒所整個房間",
+  },
+];
+
+const shopProductCategories = [
+  {
+    id: "nutrition",
+    label: "Nutrition",
+    name: "營養保健",
+    description: "益生菌、免疫力粉、牛磺酸等日常營養補充。",
+  },
+  {
+    id: "food",
+    label: "Food",
+    name: "主食糧罐",
+    description: "罐頭及幼貓乾糧，方便家長按日常主食需要選購。",
+  },
+  {
+    id: "medical",
+    label: "Medical",
+    name: "醫療及藥品",
+    description: "我已明白以及確認此產品為獸醫處方產品 ，並確定您的寵物已經接受獸醫檢查，及得到獸醫建議服用此處方產品。",
+  },
+  {
+    id: "daycare",
+    label: "Daycare",
+    name: "專屬托兒所",
+    description: "獨立整個房間托管，按寵物數量選擇每日方案。",
+    countLabel: "項服務",
   },
 ];
 
@@ -112,14 +209,27 @@ function showShopPasswordGate() {
 }
 
 function initShopPasswordGate() {
-  if (currentPage !== "shop" || !shopLockNode || !shopPrivateNode) return;
+  if (!shopLockNode || !shopPrivateNode) return;
+
+  if (currentPage === "parents") {
+    if (getShopAccess()) {
+      showProtectedShop();
+      return;
+    }
+
+    window.location.replace(shopLoginUrl);
+    return;
+  }
+
+  if (currentPage !== "shop") return;
 
   if (getShopAccess()) {
-    showProtectedShop();
-  } else {
-    showShopPasswordGate();
-    shopPasswordInput?.focus();
+    window.location.replace(parentsAreaUrl);
+    return;
   }
+
+  showShopPasswordGate();
+  shopPasswordInput?.focus();
 
   shopPasswordForm?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -132,7 +242,7 @@ function initShopPasswordGate() {
       if (shopPasswordError) {
         shopPasswordError.hidden = true;
       }
-      document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.location.href = parentsAreaUrl;
       return;
     }
 
@@ -170,12 +280,46 @@ function injectProductStyles() {
 
 function renderShopProducts() {
   const productGrid = document.querySelector(".product-grid");
+  const productCategoryNav = document.querySelector("[data-product-category-nav]");
   if (!productGrid) return;
 
   injectProductStyles();
-  productGrid.innerHTML = shopProducts
-    .map(
-      (product) => `
+  const visibleCategories = shopProductCategories
+    .map((category) => {
+      return {
+        ...category,
+        products: shopProducts.filter((product) => product.category === category.id),
+      };
+    })
+    .filter((category) => category.products.length);
+
+  if (productCategoryNav) {
+    productCategoryNav.innerHTML = visibleCategories
+      .map(
+        (category) => `
+          <a href="#product-category-${category.id}">${category.name}</a>
+        `
+      )
+      .join("");
+  }
+
+  productGrid.innerHTML = visibleCategories
+    .map((category) => {
+      const { products } = category;
+      return `
+        <section class="product-category" aria-labelledby="product-category-${category.id}">
+          <div class="product-category-heading">
+            <div>
+              <span>${category.label}</span>
+              <h3 id="product-category-${category.id}">${category.name}</h3>
+              <p>${category.description}</p>
+            </div>
+            <small>${products.length} ${category.countLabel || "件貨品"}</small>
+          </div>
+          <div class="product-category-grid">
+            ${products
+              .map(
+                (product) => `
         <article class="product-card">
           <div class="product-image">
             <img src="${product.image}" alt="${product.alt}" loading="lazy" />
@@ -183,14 +327,19 @@ function renderShopProducts() {
           <span class="product-type">${product.type}</span>
           <h3>${product.name}</h3>
           <p>${product.detail}</p>
-          <strong>${formatPrice(product.price)}</strong>
+          <strong>${formatPrice(product.price)}${product.priceSuffix || ""}</strong>
           <button type="button" class="button product-button" data-add-product data-name="${product.cartName}" data-price="${product.price}">
             <svg><use href="#icon-plus" /></svg>
             加入購物車
           </button>
         </article>
       `,
-    )
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+    })
     .join("");
 }
 
@@ -210,7 +359,7 @@ function buildOrderMessage(orderCode) {
   );
 
   return [
-    "Meow Me Cattery 商品訂單",
+    "Meow Me Cattery 家長專區貨品訂單",
     `訂單編號：${orderCode}`,
     "",
     "訂單內容：",
@@ -271,6 +420,21 @@ function renderCart() {
     .join("");
 }
 
+function restoreScrollPosition(left, top) {
+  const root = document.documentElement;
+  const previousScrollBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(left, top);
+
+  requestAnimationFrame(() => {
+    window.scrollTo(left, top);
+    setTimeout(() => {
+      window.scrollTo(left, top);
+      root.style.scrollBehavior = previousScrollBehavior;
+    }, 80);
+  });
+}
+
 function renderPaymentSummary() {
   if (!paymentItemsNode || !paymentTotalNode) return;
   const orderCode = createOrderCode();
@@ -302,7 +466,7 @@ function renderPaymentSummary() {
   }
 
   if (emailOrderLink) {
-    const subject = `Meow Me Cattery 商品訂單 ${orderCode}`;
+    const subject = `Meow Me Cattery 家長專區貨品訂單 ${orderCode}`;
     emailOrderLink.href = `mailto:meowme.cattery@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(orderMessage)}`;
   }
 }
@@ -341,6 +505,8 @@ if (navToggle && siteNav) {
 document.addEventListener("click", (event) => {
   const addButton = event.target.closest("[data-add-product]");
   if (addButton) {
+    const scrollLeft = window.scrollX;
+    const scrollTop = window.scrollY;
     const name = addButton.dataset.name;
     const price = Number(addButton.dataset.price);
     const existingItem = cart.find((item) => item.name === name);
@@ -352,7 +518,7 @@ document.addEventListener("click", (event) => {
     }
 
     renderCart();
-    document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    restoreScrollPosition(scrollLeft, scrollTop);
     return;
   }
 
@@ -365,8 +531,8 @@ document.addEventListener("click", (event) => {
   }
 
   if (event.target.closest("[data-open-cart]")) {
-    if (currentPage !== "shop") {
-      window.location.href = "index.html?page=shop";
+    if (currentPage !== "shop" && currentPage !== "parents") {
+      window.location.href = getShopAccess() ? parentsAreaUrl : shopLoginUrl;
       return;
     }
 
