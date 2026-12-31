@@ -20,7 +20,7 @@
         }
       }, true);
     </script>
-    <title>Meow Me Cattery｜香港首間暹羅貓專門店</title>
+    <title>Meow Me Cattery｜港島 西營盤 自家繁育暹羅貓舍推介, 買貓推介, 良心貓舍推介, 暹羅貓專門店推介, 純種貓推介, 買貓首選, 搵貓推介 - meowmecattery.com</title>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png" />
@@ -29,12 +29,12 @@
     <meta name="theme-color" content="#fff4ef" />
     <meta
       name="description"
-      content="Meow Me Cattery 是位於香港西營盤的暹羅貓專門店，分享暹羅幼貓、日常成長記錄與家長飼養故事。"
+      content="港島西營盤自家繁育良心貓舍推介。全港首間專營暹羅貓專門店（漁護署牌照：110260），CFA/TICA雙認證。純白極致乾淨家庭環境照料、基因檢測繁育、獨家獸醫見證交接及終身醫療支援，買貓新手安心首選。"
     />
-    <meta property="og:title" content="Meow Me Cattery｜香港首間暹羅貓專門店" />
+    <meta property="og:title" content="Meow Me Cattery｜港島西營盤自家繁育暹羅貓專門店・良心貓舍買貓首選" />
     <meta
       property="og:description"
-      content="香港暹羅貓專門店。歡迎 WhatsApp 預約了解幼貓近況及到店查詢。"
+      content="全港首間專營暹羅貓專門店（牌照：110260），CFA/TICA雙認證，提供獸醫見證交接與終身保障。"
     />
     <meta property="og:image" content="https://meowmecattery.com/assets/meowme-brand.jpeg" />
     <meta property="og:url" content="https://meowmecattery.com/" />
@@ -46,7 +46,8 @@
       const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
       document.documentElement.dataset.page = new URLSearchParams(window.location.search).get("page") || routePageMap[normalizedPath] || "home";
     </script>
-    <link rel="stylesheet" href="styles.css?v=20260827-support-mobile-overflow-fix" />
+    <link rel="stylesheet" href="styles.css?v=20260924-documents-page" />
+    <link rel="stylesheet" href="care-notebook.css?v=2" />
     <style>
       .product-card {
         min-height: 0;
@@ -69,7 +70,8 @@
         padding: 12px;
       }
     </style>
-    <script src="script.js?v=20260827-support-anchor-route-fix" defer></script>
+    <script src="script.js?v=20260924-documents-page" defer></script>
+    <script src="care-notebook.js?v=4" defer></script>
     <script>
       window.addEventListener("DOMContentLoaded", () => {
         window.setTimeout(() => {
@@ -198,7 +200,7 @@
           </div>
         </div>
         <a href="index.html?page=support">最強安心保障</a>
-        <a href="index.html?page=kittens">現有貓貓</a>
+        <a href="index.html?page=kittens" hidden>現有貓貓及流程</a>
         <a href="index.html?page=siamese">暹羅貓花色圖鑑</a>
         <a href="index.html#instagram">IG貓舍日常</a>
         <a href="index.html?page=grooming">寵物美容</a>
@@ -275,28 +277,55 @@
         <div class="section-inner kitten-card-grid" aria-label="現有貓貓海報">
           <article class="kitten-card">
             <figure>
-              <img src="assets/kittens/available-boy-playful.jpg" alt="海豹色暹羅男孩海報" loading="lazy" />
-            </figure>
-            <a class="button primary kitten-whatsapp" href="https://wa.me/85261575928?text=%F0%9F%92%AC%20%E6%9C%89%E8%88%88%E8%B6%A3%EF%BC%81%E6%83%B3%E9%A0%90%E7%B4%84%E4%BA%86%E8%A7%A3%E5%91%A2%E9%9A%BBBB%EF%BC%9A%E6%B5%B7%E8%B1%B9%E8%89%B2%E6%9A%B9%E7%BE%85%E7%94%B7%E5%AD%A9%EF%BC%88%E7%94%9F%E6%97%A5%EF%BC%9A3-5-2026%EF%BC%8C%E7%89%B9%E8%89%B2%EF%BC%9A%E8%B6%85%E6%B7%B1%E8%97%8D%E7%9C%BC%EF%BC%8C%E6%80%A7%E6%A0%BC%EF%BC%9A%E6%B4%BB%E6%BD%91%E5%A5%BD%E5%8B%95%E3%80%81%E8%B2%AA%E7%8E%A9%EF%BC%89" target="_blank" rel="noopener">
-              💬 有興趣！想預約了解呢隻BB
-            </a>
-          </article>
-          <article class="kitten-card">
-            <figure>
-              <img src="assets/kittens/available-boy-gentle.jpg" alt="海豹色暹羅男孩海報" loading="lazy" />
-            </figure>
-            <a class="button primary kitten-whatsapp" href="https://wa.me/85261575928?text=%F0%9F%92%AC%20%E6%9C%89%E8%88%88%E8%B6%A3%EF%BC%81%E6%83%B3%E9%A0%90%E7%B4%84%E4%BA%86%E8%A7%A3%E5%91%A2%E9%9A%BBBB%EF%BC%9A%E6%B5%B7%E8%B1%B9%E8%89%B2%E6%9A%B9%E7%BE%85%E7%94%B7%E5%AD%A9%EF%BC%88%E7%94%9F%E6%97%A5%EF%BC%9A3-5-2026%EF%BC%8C%E6%80%A7%E6%A0%BC%EF%BC%9A%E4%B9%96%E5%B7%A7%E6%96%AF%E6%96%87%E3%80%81%E5%A4%A7%E9%A3%9F%EF%BC%8C%E8%A6%AA%E4%BA%BA%E6%BA%AB%E5%92%8C%E3%80%81%E5%96%9C%E6%AD%A1%E9%99%AA%E4%BC%B4%EF%BC%89" target="_blank" rel="noopener">
-              💬 有興趣！想預約了解呢隻BB
-            </a>
-          </article>
-          <article class="kitten-card">
-            <figure>
               <img src="assets/kittens/available-little-blue.jpg" alt="小藍暹羅貓海報" loading="lazy" />
             </figure>
             <a class="button primary kitten-whatsapp" href="https://wa.me/85261575928?text=%F0%9F%92%AC%20%E6%9C%89%E8%88%88%E8%B6%A3%EF%BC%81%E6%83%B3%E9%A0%90%E7%B4%84%E4%BA%86%E8%A7%A3%E5%B0%8F%E8%97%8DBB%EF%BC%9A%E5%A5%B3%E4%BB%94%EF%BC%8F%E8%97%8D%E9%87%8D%E9%BB%9E%E8%89%B2%EF%BC%88%E7%94%9F%E6%97%A5%EF%BC%9A3-5-2026%EF%BC%8C%E6%80%A7%E6%A0%BC%EF%BC%9A%E6%B4%BB%E6%BD%91%E5%A5%BD%E5%A5%87%E3%80%81%E8%A6%AA%E4%BA%BA%E9%BB%8F%E8%BA%AB%EF%BC%89" target="_blank" rel="noopener">
               💬 有興趣！想預約了解呢隻BB
             </a>
           </article>
+          <article class="kitten-card">
+            <figure>
+              <img src="assets/kittens/available-boy-playful.jpg" alt="海豹色暹羅男孩海報" loading="lazy" />
+            </figure>
+            <span class="kitten-status">已有家長</span>
+          </article>
+          <article class="kitten-card">
+            <figure>
+              <img src="assets/kittens/available-boy-gentle.jpg" alt="乖巧斯文大食海豹色暹羅男孩海報" loading="lazy" />
+            </figure>
+            <span class="kitten-status">已有家長</span>
+          </article>
+        </div>
+
+        <div class="section-inner adoption-process-section">
+          <div class="adoption-process-heading">
+            <span>Adoption Process</span>
+            <h2>迎接毛孩的四步旅程</h2>
+            <p>每隻小貓都是命中注定的相遇。從初生那一刻起，我們陪你一同參與牠的成長。</p>
+          </div>
+
+          <div class="process-grid">
+            <article class="step-card">
+              <span>STEP 01</span>
+              <h3>初見與預留</h3>
+              <p>自貓 BB 初生起開放預約。線上了解或親臨門市互動，確認心儀毛孩後安排預留。</p>
+            </article>
+            <article class="step-card">
+              <span>STEP 02</span>
+              <h3>陪伴成長記錄</h3>
+              <p>預訂後每日傳送相片與生活短片，透明記錄打疫苗與成長點滴，同步參與毛孩蛻變。</p>
+            </article>
+            <article class="step-card">
+              <span>STEP 03</span>
+              <h3>健全免疫守護</h3>
+              <p>堅持讓貓 BB 在貓舍完成最少 2 針或齊針疫苗與基礎社會化，具備最佳抵抗力才出舍。</p>
+            </article>
+            <article class="step-card">
+              <span>STEP 04</span>
+              <h3>獸醫見證．安心回家</h3>
+              <p>接貓當日一同前往獸醫診所完成健康檢查，在專業見證下，帶著滿滿的愛與祝福正式迎接毛孩回家。</p>
+            </article>
+          </div>
         </div>
 
         <div class="section-inner kittens-care-panel">
@@ -474,7 +503,7 @@
           <p class="eyebrow">SIAMESE ELITE COLOR GUIDE</p>
           <h2 id="siamese-color-guide-title">🎨 探索與眾不同的優雅色彩</h2>
           <p class="lead">
-            每一隻暹羅貓都是大自然的藝術品 ❤️ 由最經典的海豹色、高冷優雅的藍重點，到野性萌酷的虎斑、溫暖甜美的朱古力色、陽光感滿滿的紅重點色與極致優雅的紫重點色。這裏帶你輕鬆認識每一種花色背後的小故事，找到那抹讓你一見鍾情的色彩！
+            每一隻暹羅貓都是大自然的藝術品 ❤️ 由最經典的海豹色、高冷優雅的藍重點，到野性萌酷的虎斑、溫暖甜美的朱古力色、陽光感滿滿的火焰 / 紅重點色與極致優雅的紫重點色。這裏帶你輕鬆認識每一種花色背後的小故事，找到那抹讓你一見鍾情的色彩！
           </p>
         </div>
 
@@ -484,7 +513,7 @@
           <a href="#lilac-point">💜 紫重點 Lilac</a>
           <a href="#tabby-point">🐯 虎斑色 Tabby</a>
           <a href="#chocolate-point">🍫 朱古力 Choco</a>
-          <a href="#red-point">🧡 紅重點 Red</a>
+          <a href="#red-point">🔥 火焰/紅重點 Flame</a>
         </nav>
 
         <aside class="section-inner color-fact-card" aria-labelledby="temperature-magic-title">
@@ -653,24 +682,28 @@
             <figure class="color-photo">
               <img src="assets/siamese/red-point-white.png" alt="紅重點色暹羅貓" loading="eager" />
             </figure>
-            <h3>🧡 紅重點色 Red Point</h3>
-            <p class="color-card-subtitle">陽光溫柔的奶油橘</p>
+            <h3>🔥 火焰 / 紅重點色 Flame / Red Point</h3>
+            <p class="color-card-subtitle">暖陽火苗般的甜美奶油橘</p>
             <dl class="color-detail-list">
               <div>
                 <dt>一句話介紹</dt>
-                <dd>像小太陽一樣溫暖明亮，帶有甜美奶油橘光澤的暹羅色系。</dd>
+                <dd>身體如清透象牙白，雙耳與面部帶有跳動火苗般的暖橙紅色，是極具辨識度的陽光暖系暹羅貓。</dd>
+              </div>
+              <div>
+                <dt>名稱解密（兩者本質完全一致）</dt>
+                <dd>Flame Point（火焰色）：大眾與坊間最常用俗稱，因色澤如火苗般生動溫暖而得名。Red Point（紅重點色）：CFA、TICA 等國際協會血統證書上的正式官方登錄名稱。</dd>
               </div>
               <div>
                 <dt>視覺特徵</dt>
-                <dd>身體多呈柔和奶油白，耳朵、臉部、四肢與尾巴帶有淡橘、杏桃至紅橘色重點色；整體比海豹色更明亮，氣質親和又搶眼。</dd>
+                <dd>身體呈純淨乳白／象牙色；僅在面具（鼻樑口鼻）、雙耳、四肢爪部與尾巴呈現杏桃橘至暖橙紅重點色，神態親和明亮。</dd>
               </div>
               <div>
                 <dt>肉墊與鼻頭</dt>
-                <dd>多為粉色或珊瑚粉色，配上藍眼睛特別清新可愛。</dd>
+                <dd>細緻粉嫩的珊瑚粉色，襯托深邃藍眼睛，清新甜美。</dd>
               </div>
               <div>
                 <dt>魅力所在</dt>
-                <dd>紅重點色亦常被稱為 Flame Point，顏色溫柔又有活力，越長大重點色會越明顯，帶來獨一無二的暖系優雅感。</dd>
+                <dd>幼貓時色澤清透，長大後小火苗般的暖橘色更顯分明，兼具優雅體態與如冬日暖陽般的治癒感。</dd>
               </div>
             </dl>
           </article>
@@ -742,7 +775,7 @@
                 </figure>
                 <h3><span class="support-card-icon" aria-hidden="true">🩺</span><span>專屬獸醫團隊（全港獨有・毛孩終身後盾）</span></h3>
                 <ul>
-                  <li><strong>終身護航：</strong>專屬註冊獸醫團隊支援，享有<span class="support-highlight">終身免診金及各項醫療優惠</span>，大幅減輕負擔。</li>
+                  <li><strong>終身護航：</strong>獨有註冊獸醫團隊支援，享有<span class="support-highlight">終身免診金及各項醫療優惠</span>，大幅減輕負擔。</li>
                   <li><strong>實質保障：</strong>離舍前免費全面體檢、打齊 <span class="support-highlight">3 針疫苗與晶片</span>，享 365 天合約健康保障。</li>
                 </ul>
               </article>
@@ -797,7 +830,7 @@
 
               <article id="support-aftercare" class="support-card">
                 <span class="support-index">07</span>
-                <figure class="support-card-visual">
+                <figure class="support-card-visual support-card-visual-handbook">
                   <img src="assets/support/strongest-06-family-support.jpg" alt="Meow Me Cattery 新手手冊" loading="lazy" />
                 </figure>
                 <h3><span class="support-card-icon" aria-hidden="true">🎓</span><span>新手與敏感家庭支援（一路相伴的安心承諾）</span></h3>
@@ -1272,15 +1305,96 @@
               <p class="eyebrow">Parents Area</p>
               <h2>家長專區</h2>
             </div>
-            <button class="text-link text-button" type="button" data-open-cart>
-              查看購物車
-              <svg><use href="#icon-cart" /></svg>
-            </button>
+            <div class="parents-page-links" aria-label="家長專區頁面">
+              <a class="button secondary" href="index.html?page=parents">貨品選購</a>
+              <a class="button secondary" href="index.html?page=parents&amp;view=documents">專屬檔案</a>
+              <button class="text-link text-button" type="button" data-open-cart>
+                查看購物車
+                <svg><use href="#icon-cart" /></svg>
+              </button>
+            </div>
           </div>
 
-          <nav class="section-inner product-category-nav" data-product-category-nav aria-label="貨品分類"></nav>
+          <section class="section-inner parents-documents care-notebook" aria-labelledby="care-title" hidden>
+            <div class="care-topbar">
+              <span class="care-wordmark">Meow Me Care</span>
+              <div class="care-language" aria-label="Language">
+                <button type="button" data-care-lang="zh" aria-pressed="true">中文</button>
+                <button type="button" data-care-lang="en" aria-pressed="false">English</button>
+              </div>
+              <button class="care-outline" type="button" data-care-login data-care-text="login">登入</button>
+              <a class="care-outline" href="care-onboarding.html" data-care-dashboard data-care-text="dashboard">預覽登入後畫面</a>
+            </div>
+            <div class="care-hero">
+              <div class="care-intro">
+                <p class="care-kicker">MEOW ME CARE</p>
+                <h2 id="care-title" data-care-text="title">貓咪健康手帳</h2>
+                <p data-care-text="intro">由每一餐到每一次健康檢查，輕鬆記錄毛孩嘅成長點滴，將重要照顧資料放喺同一個地方。</p>
+                <button class="care-primary" type="button" data-care-login data-care-text="create">免費建立手帳 →</button>
+              </div>
+              <div class="care-preview" aria-hidden="true">
+                <div class="care-preview-card">
+                  <span class="care-preview-label">MEOW ME CARE</span>
+                  <strong data-care-text="preview">健康概覽</strong>
+                  <div class="care-chart">
+                    <svg viewBox="0 0 240 90" preserveAspectRatio="none"><path class="care-chart-grid" d="M0 20H240 M0 50H240 M0 80H240"/><path class="care-chart-line" d="M0 72 C25 74 34 61 53 63 S86 48 105 52 S139 35 157 39 S196 19 215 23 S230 14 240 12"/></svg>
+                  </div>
+                  <div class="care-preview-tags"><span data-care-text="weight">體重變化</span><span data-care-text="journal">健康日記</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="care-section">
+              <p class="care-kicker">CORE FEATURES</p>
+              <h3 data-care-text="features">一冊照顧每個日常</h3>
+              <div class="care-feature-grid">
+                <article><span class="care-feature-icon" aria-hidden="true">↗</span><h4 data-care-text="weight">體重變化</h4><p data-care-text="weightDesc">記錄每次量重，觀察成長趨勢，方便與獸醫分享。</p></article>
+                <article><span class="care-feature-icon" aria-hidden="true">◉</span><h4 data-care-text="food">日常飲食與飲水</h4><p data-care-text="foodDesc">整理餐點、份量及飲水記錄，留意日常習慣。</p></article>
+                <article><span class="care-feature-icon" aria-hidden="true">✚</span><h4 data-care-text="vaccine">疫苗與驅蟲提醒</h4><p data-care-text="vaccineDesc">記低接種及驅蟲日期，方便安排下次獸醫建議嘅護理。</p></article>
+                <article><span class="care-feature-icon" aria-hidden="true">▤</span><h4 data-care-text="journal">健康日記</h4><p data-care-text="journalDesc">記錄精神、行為同身體變化，睇診時更容易回顧。</p></article>
+              </div>
+            </div>
+            <div class="care-section care-faq">
+              <p class="care-kicker">FAQ</p>
+              <h3 data-care-text="faq">常見問題</h3>
+              <details><summary data-care-text="q1">Meow Me Care 係咪免費？</summary><p data-care-text="a1">係。核心照護、多貓同共同照顧功能都免費。</p></details>
+              <details><summary data-care-text="q2">唔係 Meow Me Cattery 客人可唔可以用？</summary><p data-care-text="a2">可以，登入後自行建立第一隻貓咪檔案。</p></details>
+              <details><summary data-care-text="q3">Meow Me Cattery 客戶應該用邊個帳戶？</summary><p data-care-text="a3">用留位時登記嘅 Google 帳戶或 Email。</p></details>
+              <details><summary data-care-text="q4">點解未見到我隻貓？</summary><p data-care-text="a4">先確認登入 Email；仍然未見到可直接 WhatsApp 聯絡我哋。</p></details>
+              <details><summary data-care-text="q5">換手機後資料仲會唔會保留？</summary><p data-care-text="a5">會。用同一帳戶登入就會重新同步。</p></details>
+              <details><summary data-care-text="q6">Meow Me Care 可唔可以代替獸醫？</summary><p data-care-text="a6">唔可以。本系統只協助整理資料及提醒，如有健康問題請即時諮詢註冊獸醫。</p></details>
+            </div>
+            <div class="care-cta">
+              <div><p class="care-kicker">EVERY MEOW-MENT, TOGETHER.</p><h3 data-care-text="ctaTitle">陪佢健康長大，記低每一個重要日子。</h3><p data-care-text="ctaDesc">免費建立貓咪健康手帳，由今日開始整理每一份重要紀錄。</p></div>
+              <button class="care-primary" type="button" data-care-login data-care-text="create">免費建立手帳 →</button>
+            </div>
+            <dialog class="care-dialog" aria-labelledby="care-dialog-title">
+              <div class="care-dialog-top">
+                <div class="care-language" aria-label="Language">
+                  <button type="button" data-care-lang="zh" aria-pressed="true">中文</button>
+                  <button type="button" data-care-lang="en" aria-pressed="false">English</button>
+                </div>
+                <button class="care-close" type="button" data-care-close aria-label="Close">×</button>
+              </div>
+              <h3 id="care-dialog-title" data-care-text="dialogTitle">登入或建立手帳</h3>
+              <p data-care-text="dialogIntro">選擇登入方式以繼續。</p>
+              <!-- Connect Google OAuth here when a backend is available. -->
+              <button class="care-outline care-google" type="button" data-care-google><b aria-hidden="true">G</b> <span data-care-text="google">使用 Google 繼續</span></button>
+              <div class="care-divider" data-care-text="or">或使用 Email</div>
+              <form class="care-email-form">
+                <label for="care-email" data-care-text="email">Email 地址</label>
+                <input id="care-email" type="email" autocomplete="email" required placeholder="you@example.com" />
+                <button class="care-primary" type="submit" data-care-text="send">寄出登入碼</button>
+              </form>
+              <p class="care-status" role="status" hidden></p>
+            </dialog>
+          </section>
 
-          <div class="section-inner shop-layout">
+          <div class="section-inner shop-layout" data-parents-products>
+            <aside class="product-category-sidebar" aria-label="貨品分類">
+              <p class="eyebrow">Product Categories</p>
+              <h3>貨品分類</h3>
+              <nav class="product-category-nav" data-product-category-nav aria-label="貨品分類"></nav>
+            </aside>
             <div class="product-grid" aria-label="可選購貨品">
               <article class="product-card">
                 <div class="product-image">
